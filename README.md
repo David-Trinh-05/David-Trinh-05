@@ -14,7 +14,7 @@
 
 <a href="https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/swarm-dark.svg?v=5"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/swarm-light.svg?v=5" width="100%" alt="Swarm Dashboard: two PX4 drones, CBF + RL safety filter, multi-view EKF tracking"></picture></a>
 
-<a href="https://github.com/David-Trinh-05/iot-edge-gateway"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/gateway-dark.svg?v=5"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/gateway-light.svg?v=5" width="100%" alt="iot-edge-gateway: Rust MQTT edge gateway, 0 of 1,000 events lost through SIGKILL and broker outage, 0 duplicates"></picture></a>
+<a href="https://github.com/David-Trinh-05/iot-edge-gateway"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/gateway-dark.svg?v=7"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/gateway-light.svg?v=7" width="100%" alt="iot-edge-gateway: Rust MQTT edge gateway, 0 of 1,000 events lost through SIGKILL and broker outage, 0 duplicate stored records despite 11 to 32 redeliveries, outbox drain in 3.5 to 5.6 s"></picture></a>
 
 <details><summary><samp>+ smaller Rust tools</samp></summary>
 

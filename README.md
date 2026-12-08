@@ -15,10 +15,7 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 
 <a href="https://github.com/David-Trinh-05/QDrone_Control"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/qdrone-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/qdrone-light.svg?v=10" width="100%" alt="QDrone Control: Quanser QDrone flight-control code with optical-flow assist and Kalman height."></picture></a>
 
-<p align="center">
-<a href="https://docs.quanser.com/quarc/documentation/qdrone.html"><img src="https://docs.quanser.com/quarc/documentation/qdrone.jpg" width="420" alt="Quanser QDrone quadrotor, manufacturer photo"></a><br><br>
-<sub>The platform: Quanser QDrone. Manufacturer photo © Quanser.</sub>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-light.svg?v=10" width="100%" alt="Barometric height log from the QDrone: filtering cuts sample-to-sample standard deviation from 0.46 m to 0.04 m"></picture>
 
 <p><sub>MORE</sub><br>
 <a href="https://github.com/David-Trinh-05/aisleops-amr">AisleOps AMR</a> · <a href="https://github.com/David-Trinh-05/relocate-uav-slam">ReLocate</a> · <a href="https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl">Swarm Dashboard</a> · <a href="https://github.com/David-Trinh-05/iot-edge-gateway">iot-edge-gateway</a> · <a href="https://github.com/David-Trinh-05/mini-kv-store">mini-kv-store</a></p>

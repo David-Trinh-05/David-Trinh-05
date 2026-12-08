@@ -25,6 +25,4 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 <p><sub>MORE</sub><br>
 <a href="https://github.com/David-Trinh-05/aisleops-amr">AisleOps AMR</a> · <a href="https://github.com/David-Trinh-05/relocate-uav-slam">ReLocate</a> · <a href="https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl">Swarm Dashboard</a> · <a href="https://github.com/David-Trinh-05/iot-edge-gateway">iot-edge-gateway</a> · <a href="https://github.com/David-Trinh-05/mini-kv-store">mini-kv-store</a></p>
 
-<p><sub>TOOLS</sub><br>
-ROS 2 · PX4 · Gazebo · Nav2 · MAVLink · PyTorch · OpenCV<br>
-Python · C++ · Rust · MATLAB · Linux · ESP32</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/stack-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/stack-light.svg?v=10" width="100%" alt="Tech stack. Languages: Rust, Python, C++, C, TypeScript, MATLAB. Robotics & simulation: ROS 2, PX4, Gazebo, Nav2, MAVLink, QGroundControl. Ai & perception: PyTorch, NumPy, OpenCV, Reinforcement learning, Kalman / EKF. Systems, data & web: Tokio, SQLite, MQTT, Mosquitto, FastAPI, React. Embedded & hardware: ESP32, Qt 6, Quanser QDrone, LoRa, UART · CRC. Tooling: Linux, Ubuntu, Git, GitHub Actions, CMake."></picture>

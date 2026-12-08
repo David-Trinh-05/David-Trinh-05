@@ -13,6 +13,11 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 
 <a href="https://github.com/David-Trinh-05/perchpilot"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/perch-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/perch-light.svg?v=10" width="100%" alt="PerchPilot: A quadrotor learns to perch on a tilted plate riding a moving cart. 0.11 ms inference p95, simulation"></picture></a>
 
+<p align="center">
+<a href="https://github.com/David-Trinh-05/perchpilot"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/perch.gif?v=10" width="560" alt="Replay of a simulated quadrotor perching on a tilted plate on a moving cart, resting, then departing"></a><br><br>
+<sub>PX4 SITL perch and departure, redrawn from simulation logs at 0.4× speed</sub>
+</p>
+
 <a href="https://github.com/David-Trinh-05/QDrone_Control"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/qdrone-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/qdrone-light.svg?v=10" width="100%" alt="QDrone Control: Quanser QDrone flight-control code with optical-flow assist and Kalman height."></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-light.svg?v=10" width="100%" alt="Barometric height log from the QDrone: filtering cuts sample-to-sample standard deviation from 0.46 m to 0.04 m"></picture>

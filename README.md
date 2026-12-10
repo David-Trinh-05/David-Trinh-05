@@ -4,25 +4,42 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 
 <br>
 
-<a href="https://github.com/David-Trinh-05/drone-clearance-slam"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/clearance-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/clearance-light.svg?v=10" width="100%" alt="Drone Clearance SLAM: Maps a warehouse with LiDAR, plans in 3D and flies the inspection mission. 7/7 waypoints in both SITL trials"></picture></a>
+<h3><a href="https://github.com/David-Trinh-05/drone-clearance-slam">Drone Clearance SLAM</a></h3>
+<p>Maps a warehouse with LiDAR, plans in 3D and flies the inspection mission.<br>
+<b>7/7</b> waypoints in both SITL trials<br>
+<sub>ROS 2 · FAST-LIO2 · PX4</sub></p>
 
 <p align="center">
 <a href="https://github.com/David-Trinh-05/drone-clearance-slam"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Replay of a simulated drone flying its inspection route over the LiDAR map"></a><br><br>
 <sub>Recorded PX4 SITL flight over the reconstructed LiDAR map</sub>
 </p>
 
-<a href="https://github.com/David-Trinh-05/perchpilot"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/perch-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/perch-light.svg?v=10" width="100%" alt="PerchPilot: A quadrotor learns to perch on a tilted plate riding a moving cart. 0.11 ms inference p95, simulation"></picture></a>
+<h3><a href="https://github.com/David-Trinh-05/perchpilot">PerchPilot</a></h3>
+<p>A quadrotor learns to perch on a tilted plate riding a moving cart.<br>
+<b>0.11 ms</b> inference p95, simulation<br>
+<sub>PPO · PX4 · Rust</sub></p>
 
 <p align="center">
 <a href="https://github.com/David-Trinh-05/perchpilot"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/perch.gif?v=10" width="560" alt="Replay of a simulated quadrotor perching on a tilted plate on a moving cart, resting, then departing"></a><br><br>
 <sub>PX4 SITL perch and departure, redrawn from simulation logs at 0.4× speed</sub>
 </p>
 
-<a href="https://github.com/David-Trinh-05/QDrone_Control"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/qdrone-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/qdrone-light.svg?v=10" width="100%" alt="QDrone Control: Quanser QDrone flight-control code with optical-flow assist and Kalman height."></picture></a>
+<h3><a href="https://github.com/David-Trinh-05/QDrone_Control">QDrone Control</a></h3>
+<p>Quanser QDrone flight-control code with optical-flow assist and Kalman height.<br>
+<b>Real hardware:</b> runs on a Quanser QDrone in the lab<br>
+<sub>MATLAB · Simulink · C</sub></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-light.svg?v=10" width="100%" alt="Barometric height log from the QDrone: filtering cuts sample-to-sample standard deviation from 0.46 m to 0.04 m"></picture>
+
+<p align="center"><sub>Barometric height on the QDrone: filtering cuts sample-to-sample noise from 0.46 m to 0.04 m, but not the slow drift</sub></p>
 
 <p><sub>MORE</sub><br>
 <a href="https://github.com/David-Trinh-05/aisleops-amr">AisleOps AMR</a> · <a href="https://github.com/David-Trinh-05/relocate-uav-slam">ReLocate</a> · <a href="https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl">Swarm Dashboard</a> · <a href="https://github.com/David-Trinh-05/iot-edge-gateway">iot-edge-gateway</a> · <a href="https://github.com/David-Trinh-05/mini-kv-store">mini-kv-store</a></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/stack-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/stack-light.svg?v=10" width="100%" alt="Tech stack. Languages: Rust, Python, C++, C, TypeScript, MATLAB. Robotics & simulation: ROS 2, PX4, Gazebo, Nav2, MAVLink, QGroundControl. Ai & perception: PyTorch, NumPy, OpenCV, Reinforcement learning, Kalman / EKF. Systems, data & web: Tokio, SQLite, MQTT, Mosquitto, FastAPI, React. Embedded & hardware: ESP32, Qt 6, Quanser QDrone, LoRa, UART · CRC. Tooling: Linux, Ubuntu, Git, GitHub Actions, CMake."></picture>
+<h3>Tech stack</h3>
+<p><b>Languages</b> · Rust · Python · C++ · C · TypeScript · MATLAB<br>
+<b>Robotics & simulation</b> · ROS 2 · PX4 · Gazebo · Nav2 · MAVLink · QGroundControl<br>
+<b>AI & perception</b> · PyTorch · NumPy · OpenCV · Reinforcement learning · Kalman / EKF<br>
+<b>Systems, data & web</b> · Tokio · SQLite · MQTT · Mosquitto · FastAPI · React<br>
+<b>Embedded & hardware</b> · ESP32 · Qt 6 · Quanser QDrone · LoRa · UART/CRC<br>
+<b>Tooling</b> · Linux · Ubuntu · Git · GitHub Actions · CMake</p>

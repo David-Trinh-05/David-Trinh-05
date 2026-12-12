@@ -52,12 +52,12 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 <p><sub><b>LANGUAGES</b></sub><br>
 <code>Rust</code> <code>Python</code> <code>C++</code> <code>C</code> <code>TypeScript</code> <code>MATLAB</code></p>
 <p><sub><b>ROBOTICS &amp; SIMULATION</b></sub><br>
-<code>ROS 2</code> <code>PX4</code> <code>Gazebo</code> <code>Nav2</code> <code>MAVLink</code> <code>QGroundControl</code></p>
+<code>ROS&nbsp;2</code> <code>PX4</code> <code>Gazebo</code> <code>Nav2</code> <code>MAVLink</code> <code>QGroundControl</code></p>
 <p><sub><b>AI &amp; PERCEPTION</b></sub><br>
-<code>PyTorch</code> <code>NumPy</code> <code>OpenCV</code> <code>Reinforcement learning</code> <code>Kalman / EKF</code></p>
+<code>PyTorch</code> <code>NumPy</code> <code>OpenCV</code> <code>Reinforcement&nbsp;learning</code> <code>Kalman&nbsp;/&nbsp;EKF</code></p>
 <p><sub><b>SYSTEMS, DATA &amp; WEB</b></sub><br>
 <code>Tokio</code> <code>SQLite</code> <code>MQTT</code> <code>Mosquitto</code> <code>FastAPI</code> <code>React</code></p>
 <p><sub><b>EMBEDDED &amp; HARDWARE</b></sub><br>
-<code>ESP32</code> <code>Qt 6</code> <code>Quanser QDrone</code> <code>LoRa</code> <code>UART/CRC</code></p>
+<code>ESP32</code> <code>Qt&nbsp;6</code> <code>Quanser&nbsp;QDrone</code> <code>LoRa</code> <code>UART/CRC</code></p>
 <p><sub><b>TOOLING</b></sub><br>
-<code>Linux</code> <code>Ubuntu</code> <code>Git</code> <code>GitHub Actions</code> <code>CMake</code></p>
+<code>Linux</code> <code>Ubuntu</code> <code>Git</code> <code>GitHub&nbsp;Actions</code> <code>CMake</code></p>

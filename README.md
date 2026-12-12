@@ -4,6 +4,8 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 
 <br>
 
+<h2>Projects</h2>
+
 <h3><a href="https://github.com/David-Trinh-05/drone-clearance-slam">Drone Clearance SLAM</a></h3>
 <p>Maps a warehouse with LiDAR, plans in 3D and flies the inspection mission.<br>
 <b>7/7</b> waypoints in both SITL trials<br>
@@ -46,10 +48,16 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 <p><sub>MORE</sub><br>
 <a href="https://github.com/David-Trinh-05/aisleops-amr">AisleOps AMR</a> · <a href="https://github.com/David-Trinh-05/relocate-uav-slam">ReLocate</a> · <a href="https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl">Swarm Dashboard</a> · <a href="https://github.com/David-Trinh-05/iot-edge-gateway">iot-edge-gateway</a> · <a href="https://github.com/David-Trinh-05/mini-kv-store">mini-kv-store</a></p>
 
-<h3>Tech stack</h3>
-<p><b>Languages</b> · Rust · Python · C++ · C · TypeScript · MATLAB<br>
-<b>Robotics & simulation</b> · ROS 2 · PX4 · Gazebo · Nav2 · MAVLink · QGroundControl<br>
-<b>AI & perception</b> · PyTorch · NumPy · OpenCV · Reinforcement learning · Kalman / EKF<br>
-<b>Systems, data & web</b> · Tokio · SQLite · MQTT · Mosquitto · FastAPI · React<br>
-<b>Embedded & hardware</b> · ESP32 · Qt 6 · Quanser QDrone · LoRa · UART/CRC<br>
-<b>Tooling</b> · Linux · Ubuntu · Git · GitHub Actions · CMake</p>
+<h2>Tech stack</h2>
+<p><sub><b>LANGUAGES</b></sub><br>
+<code>Rust</code> <code>Python</code> <code>C++</code> <code>C</code> <code>TypeScript</code> <code>MATLAB</code></p>
+<p><sub><b>ROBOTICS &amp; SIMULATION</b></sub><br>
+<code>ROS 2</code> <code>PX4</code> <code>Gazebo</code> <code>Nav2</code> <code>MAVLink</code> <code>QGroundControl</code></p>
+<p><sub><b>AI &amp; PERCEPTION</b></sub><br>
+<code>PyTorch</code> <code>NumPy</code> <code>OpenCV</code> <code>Reinforcement learning</code> <code>Kalman / EKF</code></p>
+<p><sub><b>SYSTEMS, DATA &amp; WEB</b></sub><br>
+<code>Tokio</code> <code>SQLite</code> <code>MQTT</code> <code>Mosquitto</code> <code>FastAPI</code> <code>React</code></p>
+<p><sub><b>EMBEDDED &amp; HARDWARE</b></sub><br>
+<code>ESP32</code> <code>Qt 6</code> <code>Quanser QDrone</code> <code>LoRa</code> <code>UART/CRC</code></p>
+<p><sub><b>TOOLING</b></sub><br>
+<code>Linux</code> <code>Ubuntu</code> <code>Git</code> <code>GitHub Actions</code> <code>CMake</code></p>

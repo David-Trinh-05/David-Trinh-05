@@ -33,6 +33,11 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 
 <p align="center"><sub>Barometric height on the QDrone: filtering cuts sample-to-sample noise from 0.46 m to 0.04 m, but not the slow drift</sub></p>
 
+<h3><a href="https://github.com/David-Trinh-05/diffdodge-rgb">DiffDodge-RGB</a></h3>
+<p>Obstacle avoidance at 3 m/s from one RGB camera, trained through a differentiable simulator.<br>
+<b>25/60</b> sealed SITL worlds cleared, against 40/60 with perfect depth<br>
+<sub>PyTorch · Depth Anything V2 · PX4 SITL</sub></p>
+
 <p><sub>MORE</sub><br>
 <a href="https://github.com/David-Trinh-05/aisleops-amr">AisleOps AMR</a> · <a href="https://github.com/David-Trinh-05/relocate-uav-slam">ReLocate</a> · <a href="https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl">Swarm Dashboard</a> · <a href="https://github.com/David-Trinh-05/iot-edge-gateway">iot-edge-gateway</a> · <a href="https://github.com/David-Trinh-05/mini-kv-store">mini-kv-store</a></p>
 

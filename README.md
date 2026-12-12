@@ -54,7 +54,7 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 <p><sub><b>ROBOTICS &amp; SIMULATION</b></sub><br>
 <code>ROS&nbsp;2</code> <code>PX4</code> <code>Gazebo</code> <code>Nav2</code> <code>MAVLink</code> <code>QGroundControl</code></p>
 <p><sub><b>AI &amp; PERCEPTION</b></sub><br>
-<code>PyTorch</code> <code>NumPy</code> <code>OpenCV</code> <code>Reinforcement&nbsp;learning</code> <code>Kalman&nbsp;/&nbsp;EKF</code></p>
+<code>PyTorch</code> <code>NumPy</code> <code>OpenCV</code> <code>RL</code> <code>Kalman&nbsp;/&nbsp;EKF</code></p>
 <p><sub><b>SYSTEMS, DATA &amp; WEB</b></sub><br>
 <code>Tokio</code> <code>SQLite</code> <code>MQTT</code> <code>Mosquitto</code> <code>FastAPI</code> <code>React</code></p>
 <p><sub><b>EMBEDDED &amp; HARDWARE</b></sub><br>

@@ -1,54 +1,69 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/hero-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/hero-light.svg?v=10" width="100%" alt="Trịnh Nhựt Phát. Robotics and AI, HCMUTE, RAI Lab."></picture>
 
-I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Rust. <b>I am looking for a robotics internship</b> in Ho Chi Minh City: <a href="mailto:phatsuper14785@gmail.com">phatsuper14785@gmail.com</a>
+**Drone Leader at RAI Lab** · Robotics & AI student at HCMUTE
 
-<br>
+I build **SLAM and state estimation** software for drones and mobile robots. I test how robots recover their position when several corridors or warehouse aisles look alike.
 
-<h2>Projects</h2>
+**Open to robotics software internships in Ho Chi Minh City.**<br>
+[CV · 1 page](https://github.com/David-Trinh-05/David-Trinh-05/blob/main/docs/Trinh-Nhut-Phat-CV.pdf) · [Portfolio · 9 pages](https://github.com/David-Trinh-05/David-Trinh-05/blob/main/docs/Trinh-Nhut-Phat-Portfolio.pdf) · [Email](mailto:phatsuper14785@gmail.com)
 
-<h3><a href="https://github.com/David-Trinh-05/drone-clearance-slam">Drone Clearance SLAM</a></h3>
-<p>Maps a warehouse with LiDAR, plans in 3D and flies the inspection mission.<br>
-<b>7/7</b> waypoints in both SITL trials<br>
-<sub>ROS 2 · FAST-LIO2 · PX4</sub></p>
+## SLAM and localization
 
-<p align="center">
-<a href="https://github.com/David-Trinh-05/drone-clearance-slam"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Replay of a simulated drone flying its inspection route over the LiDAR map"></a><br><br>
-<sub>Recorded PX4 SITL flight over the reconstructed LiDAR map</sub>
-</p>
+[LiDAR mapping](https://github.com/David-Trinh-05/drone-clearance-slam) · [Visual relocalization](https://github.com/David-Trinh-05/relocate-uav-slam) · [AMR recovery](https://github.com/David-Trinh-05/aisleops-amr)
 
-<h3><a href="https://github.com/David-Trinh-05/perchpilot">PerchPilot</a></h3>
-<p>A quadrotor learns to perch on a tilted plate riding a moving cart.<br>
-<b>0.11 ms</b> inference p95, simulation<br>
-<sub>PPO · PX4 · Rust</sub></p>
+### [Drone Clearance SLAM](https://github.com/David-Trinh-05/drone-clearance-slam)
+
+I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph corrects the global map while the local planner stays in the odometry frame. The simulated drone reached **7/7 waypoints** in both PX4 trials.
 
 <p align="center">
-<a href="https://github.com/David-Trinh-05/perchpilot"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/perch.gif?v=10" width="560" alt="Replay of a simulated quadrotor perching on a tilted plate on a moving cart, resting, then departing"></a><br><br>
-<sub>PX4 SITL perch and departure, redrawn from simulation logs at 0.4× speed</sub>
+  <a href="https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/warehouse-replay.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Simulated PX4 flight over a reconstructed warehouse map"></a>
 </p>
 
-<h3><a href="https://github.com/David-Trinh-05/QDrone_Control">QDrone Control</a></h3>
-<p>Quanser QDrone flight-control code with optical-flow assist and Kalman height.<br>
-<b>Real hardware:</b> runs on a Quanser QDrone in the lab<br>
-<sub>MATLAB · Simulink · C</sub></p>
+**[When loop closure increases trajectory error](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-ablation.md)**<br>
+On NTU VIRAL `eee_03` with recorded odometry, both accepted loops increased error when tested separately. With added drift, a different pair of loops improved the estimate. I compared all eight configurations using the same reference trajectory.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/height-light.svg?v=10" width="100%" alt="Barometric height log from the QDrone: filtering cuts sample-to-sample standard deviation from 0.46 m to 0.04 m"></picture>
+[Pose graph](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/slam/graph.py) · [Measurements](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/results/slam/loop-ablation.csv) · [Reproduce](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/REPRODUCE.md)
 
-<p align="center"><sub>Barometric height on the QDrone: filtering cuts sample-to-sample noise from 0.46 m to 0.04 m, but not the slow drift</sub></p>
+### [ReLocate](https://github.com/David-Trinh-05/relocate-uav-slam) · Stereo relocalization
 
-<h3><a href="https://github.com/David-Trinh-05/diffdodge-rgb">DiffDodge-RGB</a></h3>
-<p>Obstacle avoidance at 3 m/s from one RGB camera, trained through a differentiable simulator.<br>
-<b>25/60</b> sealed SITL worlds cleared, against 40/60 with perfect depth<br>
-<sub>PyTorch · Depth Anything V2 · PX4 SITL</sub></p>
+When two corridors look alike after a camera outage, ReLocate tracks both candidate poses until the evidence favors one. In nine held-out simulations, ReLocate and ORB-SLAM3 each returned six correct first poses. ReLocate recorded **three timeouts and no false poses**. ORB-SLAM3 returned three false poses.
 
 <p align="center">
-<a href="https://github.com/David-Trinh-05/diffdodge-rgb"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/diffdodge.gif?v=11" width="560" alt="Top view of four simulated drones flying through the same obstacle field: two RGB policies reach the goal, follow-the-gap collides, the potential field climbs above the ceiling"></a><br><br>
-<sub>One PX4 SITL test world, shown as an example: both RGB policies reach the goal, follow-the-gap (B2) collides, the potential field (B1) climbs above the 4 m ceiling</sub>
+  <a href="https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/demo/relocate.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/relocate-uav-slam/main/demo/confirm.gif" width="560" alt="A delayed stereo cue distinguishes two similar corridors in a synthetic replay"></a>
 </p>
 
-<p><sub>MORE</sub><br>
-<a href="https://github.com/David-Trinh-05/aisleops-amr">AisleOps AMR</a> · <a href="https://github.com/David-Trinh-05/relocate-uav-slam">ReLocate</a> · <a href="https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl">Swarm Dashboard</a> · <a href="https://github.com/David-Trinh-05/arctempo">ArcTempo</a> · <a href="https://github.com/David-Trinh-05/iot-edge-gateway">iot-edge-gateway</a></p>
+A C++ matcher and cache cut p95 processing time from **139.64 to 22.91 ms/frame** on synthetic replay. All 450 frame decisions matched the original.
 
-<h2>Tech stack</h2>
+[Paired comparison](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/week6.md) · [C++ matcher](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/native/orb_match.cc) · [EuRoC replay](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/recorded-replay.md)
+
+### [AisleOps AMR](https://github.com/David-Trinh-05/aisleops-amr) · ROS 2 and Nav2
+
+I built a C++ monitor that checks 2D LiDAR scans against a warehouse map. After localization loss, three distinct scans must agree on a pose before the system resets AMCL and verifies the new estimate.
+
+<p align="center">
+  <a href="https://github.com/David-Trinh-05/aisleops-amr/blob/main/demo/recovery.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/aisleops-amr/main/demo/recovery.gif" width="560" alt="Gazebo and RViz replay of a warehouse delivery and localization recovery"></a>
+</p>
+
+Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** and waited for help in **12/12 ambiguous or repeated-fault cases**. Two runs stopped unexpectedly before the first goal.
+
+[C++ monitor](https://github.com/David-Trinh-05/aisleops-amr/blob/main/src/aisleops_localization/src/scan_map_monitor.cpp) · [Benchmark](https://github.com/David-Trinh-05/aisleops-amr/blob/main/benchmarks/recovery/results/warehouse/report.md) · [Integration tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/.github/workflows/ros.yml)
+
+## Lab and team projects
+
+I lead the drone team at **RAI Lab**. I joined the lab as a student researcher in 2024 and have contributed to robot kinematics, hardware communication and prototype testing.
+
+- [**Quanser QDrone**](https://github.com/David-Trinh-05/QDrone_Control) · I analyzed three barometer recordings from real hardware. Filtering reduced short-term variation, while slow drift persisted.
+- [**AeroLink ground station**](https://github.com/David-Trinh-05/aerolink-ground-station) · I designed the team's C++/Qt interface for live position, attitude, battery level and flight mode.
+
+## Related work
+
+- **Estimation and planning** · [Target tracking EKF](https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl/blob/master/target_fusion_ekf.py) · [ArcTempo trajectory optimization](https://github.com/David-Trinh-05/arctempo)
+- **Robot learning** · [PerchPilot](https://github.com/David-Trinh-05/perchpilot) · [DiffDodge-RGB](https://github.com/David-Trinh-05/diffdodge-rgb)
+- **Systems** · [Rust UART framing](https://github.com/David-Trinh-05/telemetry-frame) · [IoT edge gateway](https://github.com/David-Trinh-05/iot-edge-gateway)
+
+<details>
+<summary>Technical stack</summary>
+
 <p><sub><b>LANGUAGES</b></sub><br>
 <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-rust.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;Rust</code> <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-python.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;Python</code> <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-cplusplus.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;C++</code> <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-c.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;C</code><br>
 <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-typescript.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;TypeScript</code> <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-mathworks.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;MATLAB</code></p>
@@ -70,3 +85,5 @@ I am a Robotics &amp; AI student working on UAV navigation, SLAM and embedded Ru
 <p><sub><b>TOOLING</b></sub><br>
 <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-linux.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;Linux</code> <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-ubuntu.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;Ubuntu</code> <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-git.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;Git</code><br>
 <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-githubactions.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;GitHub&nbsp;Actions</code> <code><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/ic-cmake.svg?v=11" width="14" height="14" align="absmiddle">&nbsp;CMake</code></p>
+
+</details>

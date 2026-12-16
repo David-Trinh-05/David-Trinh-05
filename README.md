@@ -34,7 +34,9 @@ When two corridors look alike after a camera outage, ReLocate tracks both candid
 
 A C++ matcher and cache cut synthetic p95 processing time from **139.64 to 22.91 ms/frame** with identical decisions across 450 frames.
 
-**[Three recorded EuRoC flights](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/room1.md)** · Each flight supplied its own fixed map. In 15 five-second windows of recorded data, ReLocate returned **11 correct first poses, four timeouts and no false poses**. Under load, only 6/15 queries on the first pass and 7/15 on the repeat returned a correct pose within five seconds of wall time.
+**[Three recorded EuRoC flights](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/room1.md)** · Each flight supplied its own fixed map. In 15 five-second windows of recorded data, ReLocate returned **11 correct first poses, four timeouts and no false poses**. Under load, only 6/15 and 7/15 met the five-second wall-clock deadline.
+
+**[Profiling and concurrency](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/parallel-replay.md)** · In a separate paired test, I parallelized work within each frame. Four workers cut p95 processing time from **62.42 to 46.93 ms**. All 873 frame traces matched. CPU time per frame increased.
 
 [Paired comparison](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/week6.md) · [C++ matcher](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/native/orb_match.cc) · [Timing chart](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/results/room1/windows.png)
 
@@ -47,6 +49,8 @@ I built a C++ monitor that checks 2D LiDAR scans against a warehouse map. After 
 </p>
 
 Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** and waited for help in **12/12 ambiguous or repeated-fault cases**. Two runs stopped unexpectedly before the first goal.
+
+**[Debugging startup failures](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/startup.md)** · I fixed a misleading retry error in the C++ mission state machine and added [ROS 2 regression tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/tests/startup_hold.py). The original holds did not recur in 16 isolated Gazebo starts.
 
 [C++ monitor](https://github.com/David-Trinh-05/aisleops-amr/blob/main/src/aisleops_localization/src/scan_map_monitor.cpp) · [Benchmark](https://github.com/David-Trinh-05/aisleops-amr/blob/main/benchmarks/recovery/results/warehouse/report.md) · [Integration tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/.github/workflows/ros.yml)
 

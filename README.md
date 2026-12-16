@@ -32,9 +32,11 @@ When two corridors look alike after a camera outage, ReLocate tracks both candid
   <a href="https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/demo/relocate.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/relocate-uav-slam/main/demo/confirm.gif" width="560" alt="A delayed stereo cue distinguishes two similar corridors in a synthetic replay"></a>
 </p>
 
-A C++ matcher and cache cut p95 processing time from **139.64 to 22.91 ms/frame** on synthetic replay. All 450 frame decisions matched the original.
+A C++ matcher and cache cut synthetic p95 processing time from **139.64 to 22.91 ms/frame** with identical decisions across 450 frames.
 
-[Paired comparison](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/week6.md) · [C++ matcher](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/native/orb_match.cc) · [EuRoC replay](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/recorded-replay.md)
+**[Three recorded EuRoC flights](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/room1.md)** · Each flight supplied its own fixed map. In 15 five-second windows of recorded data, ReLocate returned **11 correct first poses, four timeouts and no false poses**. Under load, only 6/15 queries on the first pass and 7/15 on the repeat returned a correct pose within five seconds of wall time.
+
+[Paired comparison](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/week6.md) · [C++ matcher](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/native/orb_match.cc) · [Timing chart](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/results/room1/windows.png)
 
 ### [AisleOps AMR](https://github.com/David-Trinh-05/aisleops-amr) · ROS 2 and Nav2
 

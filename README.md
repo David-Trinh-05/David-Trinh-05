@@ -50,11 +50,12 @@ Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** an
 
 [C++ architecture](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/architecture.md) · [Docker deployment](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/deployment.md) · [Benchmark](https://github.com/David-Trinh-05/aisleops-amr/blob/main/benchmarks/recovery/results/warehouse/report.md) · [Integration tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/.github/workflows/ros.yml)
 
-## Lab and team projects
+## Drone leadership and team projects
 
-I lead the drone team at **RAI Lab**. I joined the lab as a student researcher in 2024 and have contributed to robot kinematics, hardware communication and prototype testing.
+I lead the drone team at **RAI Lab, HCMUTE**. I joined the lab in 2024 and have worked on robot kinematics, hardware communication and prototype testing.
 
-- [**Quanser QDrone**](https://github.com/David-Trinh-05/QDrone_Control) · I analyzed three barometer recordings from real hardware. Filtering reduced short-term variation, while slow drift persisted. My [validation review](https://github.com/David-Trinh-05/QDrone_Control/blob/main/docs/validation-review.md) defines the reference measurements and checks needed before claiming flight accuracy.
+- [**QDrone setup and handoff**](https://github.com/David-Trinh-05/QDrone_Control/pull/1) · I replaced workstation-specific paths with configurable model and tool locations. The pull request records which checks passed and which still need Windows, MATLAB and QUARC.
+- [**QDrone measurement review**](https://github.com/David-Trinh-05/QDrone_Control/issues/2#issuecomment-7564507764) · The recorded data showed smoother height estimates but persistent drift. I documented the [reference measurements and review criteria](https://github.com/David-Trinh-05/QDrone_Control/blob/main/docs/validation-review.md) needed to assess accuracy.
 - [**AeroLink ground station**](https://github.com/David-Trinh-05/aerolink-ground-station) · I designed the team's C++/Qt interface for live position, attitude, battery level and flight mode.
 
 ## Related work

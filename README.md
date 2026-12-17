@@ -36,7 +36,7 @@ A C++ matcher and cache cut synthetic p95 processing time from **139.64 to 22.91
 
 **[Three recorded EuRoC flights](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/room1.md)** · Each flight supplied its own fixed map. In 15 five-second windows of recorded data, ReLocate returned **11 correct first poses, four timeouts and no false poses**. Under load, only 6/15 and 7/15 met the five-second wall-clock deadline.
 
-**[Profiling and concurrency](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/parallel-replay.md)** · In a separate paired test, I parallelized work within each frame. Four workers cut p95 processing time from **62.42 to 46.93 ms**. All 873 frame traces matched. CPU time per frame increased.
+**[Profiling and concurrency](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/parallel-replay.md)** · Four workers cut p95 processing time from **62.42 to 46.93 ms**, using more CPU. All 873 frame traces matched. In a [CPU contention test](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/cpu-load.md), every pose decision held across 12 passes, but four competing processes pushed 226 of 227 frames past the 50 ms budget.
 
 [Paired comparison](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/week6.md) · [C++ matcher](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/native/orb_match.cc) · [Timing chart](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/results/room1/windows.png)
 
@@ -48,11 +48,11 @@ I built a C++ monitor that checks 2D LiDAR scans against a warehouse map. After 
   <a href="https://github.com/David-Trinh-05/aisleops-amr/blob/main/demo/recovery.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/aisleops-amr/main/demo/recovery.gif" width="560" alt="Gazebo and RViz replay of a warehouse delivery and localization recovery"></a>
 </p>
 
-Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** and waited for help in **12/12 ambiguous or repeated-fault cases**. Two runs stopped unexpectedly before the first goal.
+Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** and waited for help in **12/12 ambiguous or repeated-fault cases**. I [investigated two unexpected startup holds](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/startup.md) and fixed the mission’s misleading retry error.
 
-**[Debugging startup failures](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/startup.md)** · I fixed a misleading retry error in the C++ mission state machine and added [ROS 2 regression tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/tests/startup_hold.py). The original holds did not recur in 16 isolated Gazebo starts.
+**[ROS 2 runtime and shutdown](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/runtime.md)** · I instrumented CPU, memory and callback duration, then tested three ways to stop Nav2. The collision monitor crashed in 6 of 16 original shutdowns and exited cleanly in all 16 managed attempts. One startup failed and one shutdown acknowledgement timed out.
 
-[C++ monitor](https://github.com/David-Trinh-05/aisleops-amr/blob/main/src/aisleops_localization/src/scan_map_monitor.cpp) · [Benchmark](https://github.com/David-Trinh-05/aisleops-amr/blob/main/benchmarks/recovery/results/warehouse/report.md) · [Integration tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/.github/workflows/ros.yml)
+[C++ architecture](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/architecture.md) · [Docker deployment](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/deployment.md) · [Benchmark](https://github.com/David-Trinh-05/aisleops-amr/blob/main/benchmarks/recovery/results/warehouse/report.md) · [Integration tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/.github/workflows/ros.yml)
 
 ## Lab and team projects
 

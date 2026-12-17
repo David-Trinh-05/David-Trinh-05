@@ -20,6 +20,8 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
 
 **[When do the same loop constraints help?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/solver-study.md)** · I implemented a C++ factor for GTSAM and compared batch optimization, iSAM2 and SciPy across **two NTU VIRAL flights**. With four fixed loops on `eee_02`, trajectory RMSE rose from 7.37 to 9.18 cm on recorded odometry. With injected drift, it fell from 15.78 to 8.91 cm.
 
+**[From a LiDAR map to a timed route](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/retiming.md)** · I connected 3D A* to ArcTempo on a saved simulation map. A shelf blocked the direct crossing. The planner found a 12.02 m detour and produced a 33.90 s reference with a stop at the turn.
+
 [C++ factor](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/slam/gtsam/yaw_factor.hpp) · [238 configurations](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/slam/solver) · [Individual loop effects](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-ablation.md) · [Reproduce](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/REPRODUCE.md)
 
 ### [ReLocate](https://github.com/David-Trinh-05/relocate-uav-slam) · Stereo relocalization
@@ -50,6 +52,14 @@ Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** an
 
 [C++ architecture](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/architecture.md) · [Docker deployment](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/deployment.md) · [Benchmark](https://github.com/David-Trinh-05/aisleops-amr/blob/main/benchmarks/recovery/results/warehouse/report.md) · [Integration tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/.github/workflows/ros.yml)
 
+## Motion planning
+
+### [ArcTempo](https://github.com/David-Trinh-05/arctempo) · Rust and MuJoCo
+
+I investigated why a simulated arm exceeded acceleration limits even when its planned trajectory passed every reference check. Estimating the load from static torque and adding 3% to motion time reduced overruns **from 28/42 to 0/42**. The planner refused another 12 cases at the gravity check. A larger sensor bias exposed the method’s limits in a separate test.
+
+[Controller study and failure cases](https://github.com/David-Trinh-05/arctempo/blob/main/docs/motion.md) · [RRT-Connect and spline replay](https://github.com/David-Trinh-05/arctempo/blob/main/sim/obstacles.py) · [Rust S-curve](https://github.com/David-Trinh-05/arctempo/blob/main/src/scurve.rs)
+
 ## Hardware and team projects
 
 As a student researcher at **RAI Lab, HCMUTE**, I have worked on robot kinematics, hardware communication and prototype testing since 2024.
@@ -59,7 +69,7 @@ As a student researcher at **RAI Lab, HCMUTE**, I have worked on robot kinematic
 
 ## Related work
 
-- **Estimation and planning** · [Target tracking EKF](https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl/blob/master/target_fusion_ekf.py) · [ArcTempo trajectory optimization](https://github.com/David-Trinh-05/arctempo)
+- **Sensor fusion** · [Target tracking EKF](https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl/blob/master/target_fusion_ekf.py)
 - **Robot learning** · [PerchPilot](https://github.com/David-Trinh-05/perchpilot) · [DiffDodge-RGB](https://github.com/David-Trinh-05/diffdodge-rgb)
 - **Systems** · [Rust UART framing](https://github.com/David-Trinh-05/telemetry-frame) · [IoT edge gateway](https://github.com/David-Trinh-05/iot-edge-gateway)
 

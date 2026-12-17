@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/hero-dark.svg?v=10"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/hero-light.svg?v=10" width="100%" alt="Trịnh Nhựt Phát. Robotics and AI, HCMUTE, RAI Lab."></picture>
 
-**Drone Leader at RAI Lab** · Robotics & AI student at HCMUTE
+**Robotics & AI student at HCMUTE** · SLAM and state estimation
 
 I build **robotics software for SLAM and state estimation** in C++, Python and ROS 2. I study when a drone should trust a loop closure, how a camera recovers its pose and when a mobile robot should stop.
 
@@ -50,12 +50,11 @@ Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** an
 
 [C++ architecture](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/architecture.md) · [Docker deployment](https://github.com/David-Trinh-05/aisleops-amr/blob/main/docs/deployment.md) · [Benchmark](https://github.com/David-Trinh-05/aisleops-amr/blob/main/benchmarks/recovery/results/warehouse/report.md) · [Integration tests](https://github.com/David-Trinh-05/aisleops-amr/blob/main/.github/workflows/ros.yml)
 
-## Drone leadership and team projects
+## Hardware and team projects
 
-I lead the drone team at **RAI Lab, HCMUTE**. I joined the lab in 2024 and have worked on robot kinematics, hardware communication and prototype testing.
+As a student researcher at **RAI Lab, HCMUTE**, I have worked on robot kinematics, hardware communication and prototype testing since 2024.
 
-- [**QDrone setup and handoff**](https://github.com/David-Trinh-05/QDrone_Control/pull/1) · I replaced workstation-specific paths with configurable model and tool locations. The pull request records which checks passed and which still need Windows, MATLAB and QUARC.
-- [**QDrone measurement review**](https://github.com/David-Trinh-05/QDrone_Control/issues/2#issuecomment-7564507764) · The recorded data showed smoother height estimates but persistent drift. I documented the [reference measurements and review criteria](https://github.com/David-Trinh-05/QDrone_Control/blob/main/docs/validation-review.md) needed to assess accuracy.
+- [**Quanser QDrone**](https://github.com/David-Trinh-05/QDrone_Control) · I analyzed barometer logs and found that filtering reduced short-term variation while slow drift persisted. [Measurements](https://github.com/David-Trinh-05/QDrone_Control/issues/2#issuecomment-7564507764) · [Validation protocol](https://github.com/David-Trinh-05/QDrone_Control/blob/main/docs/validation-review.md)
 - [**AeroLink ground station**](https://github.com/David-Trinh-05/aerolink-ground-station) · I designed the team's C++/Qt interface for live position, attitude, battery level and flight mode.
 
 ## Related work

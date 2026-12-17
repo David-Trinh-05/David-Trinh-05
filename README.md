@@ -2,9 +2,8 @@
 
 **Drone Leader at RAI Lab** · Robotics & AI student at HCMUTE
 
-I build **SLAM and state estimation** software for drones and mobile robots. I test how robots recover their position when several corridors or warehouse aisles look alike.
+I build **robotics software for SLAM and state estimation** in C++, Python and ROS 2. I study when a drone should trust a loop closure, how a camera recovers its pose and when a mobile robot should stop.
 
-**Open to robotics software internships in Ho Chi Minh City.**<br>
 [CV · 1 page](https://github.com/David-Trinh-05/David-Trinh-05/blob/main/docs/Trinh-Nhut-Phat-CV.pdf) · [Portfolio · 9 pages](https://github.com/David-Trinh-05/David-Trinh-05/blob/main/docs/Trinh-Nhut-Phat-Portfolio.pdf) · [Email](mailto:phatsuper14785@gmail.com)
 
 ## SLAM and localization
@@ -19,10 +18,9 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
   <a href="https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/warehouse-replay.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Simulated PX4 flight over a reconstructed warehouse map"></a>
 </p>
 
-**[When loop closure increases trajectory error](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-ablation.md)**<br>
-On NTU VIRAL `eee_03` with recorded odometry, both accepted loops increased error when tested separately. With added drift, a different pair of loops improved the estimate. I compared all eight configurations using the same reference trajectory.
+**[When do the same loop constraints help?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/solver-study.md)** · I implemented a C++ factor for GTSAM and compared batch optimization, iSAM2 and SciPy across **two NTU VIRAL flights**. With four fixed loops on `eee_02`, trajectory RMSE rose from 7.37 to 9.18 cm on recorded odometry. With injected drift, it fell from 15.78 to 8.91 cm.
 
-[Pose graph](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/slam/graph.py) · [Measurements](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/results/slam/loop-ablation.csv) · [Reproduce](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/REPRODUCE.md)
+[C++ factor](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/slam/gtsam/yaw_factor.hpp) · [238 configurations](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/slam/solver) · [Individual loop effects](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-ablation.md) · [Reproduce](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/REPRODUCE.md)
 
 ### [ReLocate](https://github.com/David-Trinh-05/relocate-uav-slam) · Stereo relocalization
 
@@ -32,13 +30,11 @@ When two corridors look alike after a camera outage, ReLocate tracks both candid
   <a href="https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/demo/relocate.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/relocate-uav-slam/main/demo/confirm.gif" width="560" alt="A delayed stereo cue distinguishes two similar corridors in a synthetic replay"></a>
 </p>
 
-A C++ matcher and cache cut synthetic p95 processing time from **139.64 to 22.91 ms/frame** with identical decisions across 450 frames.
+**[Cross-flight transfer](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/transfer.md)** · On ten EuRoC queries, spreading 96 map frames over a longer source flight increased correct first poses from **3 to 6** and introduced **one false pose**. All 3,423 processed frames across five conditions matched on repeat.
 
-**[Three recorded EuRoC flights](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/room1.md)** · Each flight supplied its own fixed map. In 15 five-second windows of recorded data, ReLocate returned **11 correct first poses, four timeouts and no false poses**. Under load, only 6/15 and 7/15 met the five-second wall-clock deadline.
+**[Profiling and concurrency](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/parallel-replay.md)** · Four workers cut p95 processing time from 62.42 to 46.93 ms at higher CPU cost. With four competing processes, 226 of 227 frames missed the 50 ms budget.
 
-**[Profiling and concurrency](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/parallel-replay.md)** · Four workers cut p95 processing time from **62.42 to 46.93 ms**, using more CPU. All 873 frame traces matched. In a [CPU contention test](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/cpu-load.md), every pose decision held across 12 passes, but four competing processes pushed 226 of 227 frames past the 50 ms budget.
-
-[Paired comparison](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/week6.md) · [C++ matcher](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/native/orb_match.cc) · [Timing chart](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/results/room1/windows.png)
+[Three same-flight maps](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/room1.md) · [C++ matcher](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/native/orb_match.cc) · [CPU contention test](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/cpu-load.md) · [Paired comparison](https://github.com/David-Trinh-05/relocate-uav-slam/blob/main/docs/week6.md)
 
 ### [AisleOps AMR](https://github.com/David-Trinh-05/aisleops-amr) · ROS 2 and Nav2
 
@@ -58,7 +54,7 @@ Across 30 paired Gazebo trials, recovery finished **11/12 recoverable trips** an
 
 I lead the drone team at **RAI Lab**. I joined the lab as a student researcher in 2024 and have contributed to robot kinematics, hardware communication and prototype testing.
 
-- [**Quanser QDrone**](https://github.com/David-Trinh-05/QDrone_Control) · I analyzed three barometer recordings from real hardware. Filtering reduced short-term variation, while slow drift persisted.
+- [**Quanser QDrone**](https://github.com/David-Trinh-05/QDrone_Control) · I analyzed three barometer recordings from real hardware. Filtering reduced short-term variation, while slow drift persisted. My [validation review](https://github.com/David-Trinh-05/QDrone_Control/blob/main/docs/validation-review.md) defines the reference measurements and checks needed before claiming flight accuracy.
 - [**AeroLink ground station**](https://github.com/David-Trinh-05/aerolink-ground-station) · I designed the team's C++/Qt interface for live position, attitude, battery level and flight mode.
 
 ## Related work

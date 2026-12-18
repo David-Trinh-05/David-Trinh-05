@@ -60,6 +60,14 @@ I investigated why a simulated arm exceeded acceleration limits even when its pl
 
 [Controller study and failure cases](https://github.com/David-Trinh-05/arctempo/blob/main/docs/motion.md) · [RRT-Connect and spline replay](https://github.com/David-Trinh-05/arctempo/blob/main/sim/obstacles.py) · [Rust S-curve](https://github.com/David-Trinh-05/arctempo/blob/main/src/scurve.rs)
 
+## Robot learning
+
+**[DiffDodge-RGB](https://github.com/David-Trinh-05/diffdodge-rgb/blob/main/docs/learning.md)** · On 98 paired PX4 simulations, calibrating monocular depth raised successful flights from **41 to 56**. Collisions fell from 56 to 24, while timeouts rose from 1 to 17. I also trained six smaller controllers with 87% fewer parameters. They completed 82–85 of 100 development worlds versus 87 for the teacher in a separate point-mass simulator.
+
+**[PerchPilot](https://github.com/David-Trinh-05/perchpilot/blob/main/docs/replay/README.md)** · I checked 90 simulated perching trials. The Rust node passed 10/10 touch checks and completed 9/10 full cycles at 1.5 m/s. The failed trial held and rearmed but missed recovery.
+
+[Flight records](https://github.com/David-Trinh-05/diffdodge-rgb/blob/main/results/replay/flights.jsonl) · [Replay the compact models](https://github.com/David-Trinh-05/diffdodge-rgb/blob/main/experiments/replay_student.py) · [PyTorch and Rust parity tests](https://github.com/David-Trinh-05/perchpilot/blob/main/rs/perch_core/tests/parity.rs)
+
 ## Hardware and team projects
 
 As a student researcher at **RAI Lab, HCMUTE**, I have worked on robot kinematics, hardware communication and prototype testing since 2024.
@@ -70,7 +78,6 @@ As a student researcher at **RAI Lab, HCMUTE**, I have worked on robot kinematic
 ## Related work
 
 - **Sensor fusion** · [Target tracking EKF](https://github.com/David-Trinh-05/swarm-dashboard-cbf-rl/blob/master/target_fusion_ekf.py)
-- **Robot learning** · [PerchPilot](https://github.com/David-Trinh-05/perchpilot) · [DiffDodge-RGB](https://github.com/David-Trinh-05/diffdodge-rgb)
 - **Systems** · [Rust UART framing](https://github.com/David-Trinh-05/telemetry-frame) · [IoT edge gateway](https://github.com/David-Trinh-05/iot-edge-gateway)
 
 <details>

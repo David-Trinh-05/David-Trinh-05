@@ -22,7 +22,7 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
 
 **[When do fixed loops help?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/solver-study.md)** I implemented a 4-DoF C++ factor for GTSAM and compared batch optimization, iSAM2 and SciPy. On `eee_02`, four loops raised RMSE from 7.37 to 9.18 cm on recorded odometry and cut it from 15.78 to 8.91 cm with injected drift.
 
-**[Trajectory evaluation with evo](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/upstream/README.md)** A proposed binary search reduced median pose-pair selection time from 25.09 to 2.79 ms on the 5 m test for `eee_02`. All 2,537 pairs matched. The patch and tests are available for review, with no upstream PR submitted.
+**[Trajectory evaluation with evo](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/upstream/README.md)** My proposed patch selected the same 2,537 pose pairs on the 5 m test for `eee_02` in 1.82 ms versus 17.93 ms (medians). All 150 unit tests passed locally. The [patch](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/upstream/evo-path.patch) awaits human review before submission.
 
 **[From a LiDAR map to a timed route](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/retiming.md)** · I connected 3D A* to ArcTempo on a saved simulation map. A shelf blocked the direct crossing. The planner found a 12.02 m detour and produced a 33.90 s reference with a stop at the turn.
 

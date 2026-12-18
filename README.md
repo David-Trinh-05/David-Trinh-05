@@ -18,7 +18,11 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
   <a href="https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/warehouse-replay.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Simulated PX4 flight over a reconstructed warehouse map"></a>
 </p>
 
-**[When do the same loop constraints help?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/solver-study.md)** · I implemented a C++ factor for GTSAM and compared batch optimization, iSAM2 and SciPy across **two NTU VIRAL flights**. With four fixed loops on `eee_02`, trajectory RMSE rose from 7.37 to 9.18 cm on recorded odometry. With injected drift, it fell from 15.78 to 8.91 cm.
+**[How much damage can one bad loop do?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-stress.md)** I injected **384 faults** into two recorded NTU VIRAL pose graphs. A covariance gate caught 47 of 96 faults at 2 m and missed all 96 at 1 m. I kept the gate offline.
+
+**[When do fixed loops help?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/solver-study.md)** I implemented a 4-DoF C++ factor for GTSAM and compared batch optimization, iSAM2 and SciPy. On `eee_02`, four loops raised RMSE from 7.37 to 9.18 cm on recorded odometry and cut it from 15.78 to 8.91 cm with injected drift.
+
+**[Trajectory evaluation with evo](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/upstream/README.md)** A proposed binary search reduced median pose-pair selection time from 25.09 to 2.79 ms on the 5 m test for `eee_02`. All 2,537 pairs matched. The patch and tests are available for review, with no upstream PR submitted.
 
 **[From a LiDAR map to a timed route](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/retiming.md)** · I connected 3D A* to ArcTempo on a saved simulation map. A shelf blocked the direct crossing. The planner found a 12.02 m detour and produced a 33.90 s reference with a stop at the turn.
 

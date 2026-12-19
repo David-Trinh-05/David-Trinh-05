@@ -18,7 +18,7 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
   <a href="https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/warehouse-replay.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Simulated PX4 flight over a reconstructed warehouse map"></a>
 </p>
 
-**[How much damage can one bad loop do?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-stress.md)** I injected **384 faults** into two recorded NTU VIRAL pose graphs. A covariance gate caught 47 of 96 faults at 2 m and missed all 96 at 1 m. I kept the gate offline.
+**[When does a pose graph trust a bad loop?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/robust-transfer.md)** I compared four methods on five recordings from NTU VIRAL, KITTI, Newer College and TUM RGB-D. Across 32 injected 2 m faults on KITTI 06, switchable constraints cut mean trajectory RMSE from **1.38 m to 0.47 m** versus Gaussian weighting. One faulty loop still retained **93% of its weight**.
 
 **[When do fixed loops help?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/solver-study.md)** I implemented a 4-DoF C++ factor for GTSAM and compared batch optimization, iSAM2 and SciPy. On `eee_02`, four loops raised RMSE from 7.37 to 9.18 cm on recorded odometry and cut it from 15.78 to 8.91 cm with injected drift.
 
@@ -26,7 +26,7 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
 
 **[From a LiDAR map to a timed route](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/retiming.md)** · I connected 3D A* to ArcTempo on a saved simulation map. A shelf blocked the direct crossing. The planner found a 12.02 m detour and produced a 33.90 s reference with a stop at the turn.
 
-[C++ factor](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/slam/gtsam/yaw_factor.hpp) · [238 configurations](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/slam/solver) · [Individual loop effects](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-ablation.md) · [Reproduce](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/REPRODUCE.md)
+[C++ switch factor](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/slam/gtsam/switch_factor.hpp) · [4,136 solves](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/slam/robust) · [Innovation gate](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-stress.md) · [Individual loop effects](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-ablation.md) · [Reproduce](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/REPRODUCE.md)
 
 ### [ReLocate](https://github.com/David-Trinh-05/relocate-uav-slam) · Stereo relocalization
 

@@ -18,7 +18,12 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
   <a href="https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/warehouse-replay.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Simulated PX4 flight over a reconstructed warehouse map"></a>
 </p>
 
+**[When do loop closures help a drone?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/cross-dataset.md)** I connected LiDAR place recognition and ICP to my C++ GTSAM backend and tested the pipeline on five recordings. On NTU VIRAL eee_02, 142 of 149 measurable matches were within 8 m, yet position RMSE rose from **7.43 to 11.63 cm**. With injected drift, the same constraints reduced it from **15.84 to 12.04 cm**. [Compare both flights](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/cross-dataset.png) · [Replay the graph](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/slam/cross)
+
 **[Can LiDAR recognize a street in reverse?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/place-recognition.md)** My Scan Context implementation ranked a correct match first on **37/41 revisits** across KITTI 08 and 09, up from 19 with a radial histogram. Only 29 of 146 proposals above the cutoff were correct. [See why a false match scored higher](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/place-recognition.png).
+
+<details>
+<summary>More experiments on loop verification, graph optimization, trajectory evaluation and planning</summary>
 
 **[Can four scans verify a loop?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/temporal-verification.md)** I added temporal voting and SE(3) checks to my [geometric verifier](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/geometric-verification.md). In a separate KITTI 00 stress test, inaccurate acceptances fell from 44 to 34 across nearby and forced distant queries.
 
@@ -31,6 +36,8 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
 **[Trajectory evaluation with evo](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/upstream/README.md)** My proposed patch selected the same 2,537 pose pairs on the 5 m test for `eee_02` in 1.82 ms versus 17.93 ms (medians). All 150 unit tests passed locally. The [patch](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/upstream/evo-path.patch) awaits human review before submission.
 
 **[From a LiDAR map to a timed route](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/retiming.md)** · I connected 3D A* to ArcTempo on a saved simulation map. A shelf blocked the direct crossing. The planner found a 12.02 m detour and produced a 33.90 s reference with a stop at the turn.
+
+</details>
 
 [C++ switch factor](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/slam/gtsam/switch_factor.hpp) · [4,136 solves](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/slam/robust) · [Innovation gate](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-stress.md) · [Individual loop effects](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/loop-ablation.md) · [Reproduce](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/REPRODUCE.md)
 

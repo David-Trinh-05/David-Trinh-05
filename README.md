@@ -18,6 +18,8 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
   <a href="https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/warehouse-replay.mp4"><img src="https://raw.githubusercontent.com/David-Trinh-05/David-Trinh-05/main/assets/replay.gif?v=10" width="560" alt="Simulated PX4 flight over a reconstructed warehouse map"></a>
 </p>
 
+**[Can nearby LiDAR scans catch a bad loop?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/geometric-verification.md)** I built a geometric check that kept all five original loops and rejected **40/40 injected 2 m shifts** on KITTI 05 and 07. I also traced a false match between two similar intersections [150 m apart](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/geometry-gate.png) in a separate stress test.
+
 **[When does a pose graph trust a bad loop?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/robust-transfer.md)** I compared four methods on five recordings from NTU VIRAL, KITTI, Newer College and TUM RGB-D. Across 32 injected 2 m faults on KITTI 06, switchable constraints cut mean trajectory RMSE from **1.38 m to 0.47 m** versus Gaussian weighting.
 
 **[Does yaw calibration transfer to new routes?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/yaw-calibration.md)** A fixed yaw scale learned on KITTI 06 reduced worst-case RMSE on 05 from **3.06 m to 1.79 m** across 32 injected 2 m faults. Splitting the scale by turn rate slightly increased mean error on both 05 and 07.

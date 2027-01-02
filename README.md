@@ -20,6 +20,8 @@ I integrated FAST-LIO2 with a 4-DoF pose graph and point-to-plane ICP. The graph
 
 **[Optimizing a ROS 2 pose graph](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/ros2/performance/)** I built a C++17 GTSAM backend and parallelized LiDAR verification. Across 45 replay scenarios, iSAM2 cut P95 service latency on loop insertions from **25.64 to 8.29 ms**. Frames without an insertion cost 0.38 ms more at P95. Both solvers matched all 8,163 loop decisions. [Run the Jazzy demo](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/ros2) · [Latency and memory](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/performance.png)
 
+[I traced loop decisions from query to reply](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/ros2/latency/). On SBS 01, P95 was **3.22 s** at recorded speed. Waiting for two more keyframes accounted for a median **90.5%** of decision time.
+
 **[Can a drone correct height drift sooner?](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/docs/adaptive.md)** I combined two LiDAR height estimates in a GTSAM pose graph. With 50 cm of synthetic upward drift on a held-out NTU VIRAL flight, the first vertical correction came **29 seconds earlier** and 3D position RMSE fell from **10.51 to 10.18 cm**. A fixed 13 cm threshold gave the same result on that flight. [Compare five flights](https://github.com/David-Trinh-05/drone-clearance-slam/blob/main/media/adaptive.png) · [Reproduce 360 trials](https://github.com/David-Trinh-05/drone-clearance-slam/tree/main/results/slam/adaptive/)
 
 <details>
